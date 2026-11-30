@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon?>
+<?import java.lang.String?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Font?>
+
+<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="DashboardController">
+   <children>
+      <AnchorPane fx:id="main_form" prefHeight="200.0" prefWidth="200.0">
+         <children>
+            <BorderPane layoutX="24.0" layoutY="14.0" prefHeight="600.0" prefWidth="1100.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+               <top>
+                  <AnchorPane prefHeight="45.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+                     <children>
+                        <AnchorPane layoutX="-41.0" layoutY="-86.0" prefHeight="35.0" prefWidth="1100.0" styleClass="semi-top-form" stylesheets="@dashboardDesign.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <children>
+                              <FontAwesomeIcon glyphName="USERS" layoutX="14.0" layoutY="27.0" size="1.5em" />
+                              <Label layoutX="41.0" layoutY="11.0" text="Employee Management System">
+                                 <font>
+                                    <Font name="Tahoma" size="14.0" />
+                                 </font>
+                              </Label>
+                              <Button layoutX="1034.0" layoutY="10.0" mnemonicParsing="false" prefWidth="60.0" styleClass="close" stylesheets="@dashboardDesign.css" AnchorPane.rightAnchor="2.0" AnchorPane.topAnchor="2.0">
+                                 <graphic>
+                                    <FontAwesomeIcon glyphName="CLOSE" size="1.2em" />
+                                 </graphic>
+                              </Button>
+                              <Button fx:id="minimize" layoutX="992.0" layoutY="2.0" mnemonicParsing="false" onAction="#minimize" prefHeight="24.0" prefWidth="45.0" styleClass="minimize" stylesheets="@dashboardDesign.css">
+                                 <graphic>
+                                    <FontAwesomeIcon glyphName="MINUS" size="1.2em" />
+                                 </graphic>
+                              </Button>
+                           </children>
+                        </AnchorPane>
+                     </children>
+                  </AnchorPane>
+               </top>
+               <left>
+                  <AnchorPane prefHeight="554.0" prefWidth="211.0" BorderPane.alignment="CENTER">
+                     <children>
+                        <AnchorPane layoutX="6.0" layoutY="40.0" prefHeight="554.4" prefWidth="211.2" styleClass="nav-form" stylesheets="@dashboardDesign.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <children>
+                              <FontAwesomeIcon fill="WHITE" glyphName="USER" layoutX="73.0" layoutY="115.0" size="7em" />
+                              <Label layoutX="69.0" layoutY="142.0" text="Welcome," textAlignment="CENTER" textFill="WHITE">
+                                 <font>
+                                    <Font name="Tahoma" size="17.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="username" alignment="CENTER" layoutY="164.0" prefHeight="23.0" prefWidth="211.0" text="Delbren" textAlignment="CENTER" textFill="#fff7f7">
+                                 <font>
+                                    <Font name="Arial Bold" size="20.0" />
+                                 </font>
+                              </Label>
+                              <Line endX="69.0" layoutX="121.0" layoutY="208.0" startX="-100.0" stroke="WHITE" />
+                              <Button fx:id="home_btn" layoutX="13.0" layoutY="233.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="180.0" styleClass="nav-btn" stylesheets="@dashboardDesign.css" text="Home">
+                                 <graphic>
+                                    <FontAwesomeIcon fill="#fff2f2" glyphName="HOME" size="1.5em" />
+                                 </graphic>
+                              </Button>
+                              <Button fx:id="addEmployee_btn" layoutX="13.0" layoutY="270.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="180.0" styleClass="nav-btn" stylesheets="@dashboardDesign.css" text="Add Incident">
+                                 <graphic>
+                                    <FontAwesomeIcon fill="WHITE" glyphName="PLUS" size="1.5em" />
+                                 </graphic>
+                              </Button>
+                              <Button fx:id="logout" layoutX="14.0" layoutY="508.0" mnemonicParsing="false" onAction="#logout" styleClass="close" stylesheets="@dashboardDesign.css">
+                                 <graphic>
+                                    <FontAwesomeIcon fill="WHITE" glyphName="SIGN_OUT" size="2em" />
+                                 </graphic>
+                              </Button>
+                              <Label layoutX="59.0" layoutY="515.0" text="Logout" textFill="WHITE">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                                 <styleClass>
+                                    <String fx:value="close" />
+                                    <String fx:value="shadow" />
+                                 </styleClass>
+                              </Label>
+                              <Button fx:id="addEmployee_btn1" layoutX="11.0" layoutY="308.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="180.0" styleClass="nav-btn" stylesheets="@dashboardDesign.css" text="View Records">
+                                 <graphic>
+                                    <FontAwesomeIcon fill="WHITE" glyphName="EYE" size="1.5em" />
+                                 </graphic>
+                              </Button>
+                           </children>
+                        </AnchorPane>
+                     </children>
+                  </AnchorPane>
+               </left>
+               <center>
+                  <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+                     <children>
+                        <AnchorPane fx:id="home_form" layoutX="12.0" layoutY="16.0" prefHeight="554.4" prefWidth="888.8" stylesheets="@dashboardDesign.css" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <children>
+                              <AnchorPane layoutX="12.0" layoutY="14.0" prefHeight="155.0" prefWidth="863.0" stylesheets="@dashboardDesign.css">
+                                 <styleClass>
+                                    <String fx:value="white_bg" />
+                                    <String fx:value="shadow" />
+                                 </styleClass>
+                                 <children>
+                                    <AnchorPane layoutX="14.0" layoutY="10.0" prefHeight="136.0" prefWidth="254.0" styleClass="card" stylesheets="@dashboardDesign.css">
+                                       <children>
+                                          <FontAwesomeIcon fill="WHITE" glyphName="USERS" layoutX="14.0" layoutY="70.0" size="4em" />
+                                          <Label layoutX="65.0" layoutY="100.0" text="Total Employees" textFill="#fff6f6">
+                                             <font>
+                                                <Font name="Tahoma" size="17.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="home_totalEmployees" layoutX="218.0" layoutY="14.0" text="0" textFill="#fff6f6">
+                                             <font>
+                                                <Font name="Arial" size="25.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                    </AnchorPane>
+                                    <AnchorPane layoutX="304.0" layoutY="10.0" prefHeight="136.0" prefWidth="254.0" styleClass="card" stylesheets="@dashboardDesign.css">
+                                       <children>
+                                          <FontAwesomeIcon fill="WHITE" glyphName="CHECK" layoutX="14.0" layoutY="70.0" size="4em" />
+                                          <Label layoutX="73.0" layoutY="100.0" text="Total Presents" textFill="#fff6f6">
+                                             <font>
+                                                <Font name="Tahoma" size="17.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="home_totalPresents" layoutX="218.0" layoutY="14.0" text="0" textFill="#fff6f6">
+                                             <font>
+                                                <Font name="Arial" size="25.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                    </AnchorPane>
+                                    <AnchorPane layoutX="594.0" layoutY="10.0" prefHeight="136.0" prefWidth="254.0" styleClass="card" stylesheets="@dashboardDesign.css">
+                                       <children>
+                                          <FontAwesomeIcon fill="WHITE" glyphName="MINUS" layoutX="18.0" layoutY="70.0" size="4em" />
+                                          <Label layoutX="54.0" layoutY="100.0" text="Inactive Employees" textFill="#fff6f6">
+                                             <font>
+                                                <Font name="Tahoma" size="17.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="home_totalInactiveEm" layoutX="222.0" layoutY="14.0" text="0" textFill="#fff6f6">
+                                             <font>
+                                                <Font name="Arial" size="25.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                    </AnchorPane>
+                                 </children>
+                              </AnchorPane>
+                              <BarChart fx:id="home_chart" layoutX="98.0" layoutY="225.0" prefHeight="281.0" prefWidth="690.0" title="Employee Data Chart">
+                                <xAxis>
+                                  <CategoryAxis side="BOTTOM" />
+                                </xAxis>
+                                <yAxis>
+                                  <NumberAxis side="LEFT" />
+                                </yAxis>
+                              </BarChart>
+                           </children>
+                        </AnchorPane>
+                        <AnchorPane fx:id="addEmployee_form" layoutX="14.0" layoutY="14.0" prefHeight="554.4" prefWidth="888.8" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <children>
+                              <AnchorPane layoutX="11.0" layoutY="15.0" prefHeight="523.0" prefWidth="859.0" stylesheets="@dashboardDesign.css">
+                                 <children>
+                                    <AnchorPane layoutX="1.0" prefHeight="303.0" prefWidth="859.0" stylesheets="@dashboardDesign.css">
+                                       <styleClass>
+                                          <String fx:value="white_bg" />
+                                          <String fx:value="shadow" />
+                                       </styleClass>
+                                       <children>
+                                          <TableView fx:id="addEmployee_tableView" layoutX="10.0" layoutY="61.0" prefHeight="389.0" prefWidth="840.0" styleClass="table_view" stylesheets="@dashboardDesign.css">
+                                            <columns>
+                                              <TableColumn fx:id="addEmployee_col_employeeID" prefWidth="90.39998245239258" text="License Plate" />
+                                              <TableColumn fx:id="addEmployee_col_firstName" prefWidth="104.80001831054688" text="Manufacturer" />
+                                                <TableColumn fx:id="addEmployee_col_lastName" prefWidth="94.40000915527344" text="Color" />
+                                                <TableColumn fx:id="addEmployee_col_gender" prefWidth="80.79998779296875" text="Type" />
+                                                <TableColumn fx:id="addEmployee_col_phone" prefWidth="149.5999755859375" text="Blocking Counter" />
+                                                <TableColumn fx:id="addEmployee_col_position" minWidth="2.4000244140625" prefWidth="157.60003662109375" text="Incident Time" />
+                                                <TableColumn fx:id="addEmployee_col_date" prefWidth="164.800048828125" text="Incident Date" />
+                                            </columns>
+                                          </TableView>
+                                          <TextField fx:id="addEmployee_search" layoutX="14.0" layoutY="18.0" prefHeight="26.0" prefWidth="274.0" promptText="Search" styleClass="search" stylesheets="@dashboardDesign.css" />
+                                          <FontAwesomeIcon glyphName="SEARCH" layoutX="262.0" layoutY="36.0" size="1.5em" />
+                                       </children>
+                                    </AnchorPane>
+                                    <Button fx:id="addEmployee_updateBtn" layoutX="443.0" layoutY="469.0" mnemonicParsing="false" prefHeight="41.0" prefWidth="179.0" styleClass="update-btn" stylesheets="@dashboardDesign.css" text="Repeat Offender Report" />
+                                    <Button fx:id="addEmployee_deleteBtn" layoutX="274.0" layoutY="469.0" mnemonicParsing="false" prefHeight="41.0" prefWidth="140.0" styleClass="delete-btn" stylesheets="@dashboardDesign.css" text="Incident Report" />
+                                 </children>
+                                 <styleClass>
+                                    <String fx:value="white_bg" />
+                                    <String fx:value="shadow" />
+                                 </styleClass>
+                              </AnchorPane>
+                           </children>
+                        </AnchorPane>
+                        <AnchorPane fx:id="salary_form" layoutX="14.0" layoutY="14.0" prefHeight="554.4" prefWidth="888.8" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <children>
+                              <AnchorPane layoutX="14.0" layoutY="14.0" prefHeight="523.0" prefWidth="283.0" stylesheets="@dashboardDesign.css">
+                                 <styleClass>
+                                    <String fx:value="white_bg" />
+                                    <String fx:value="shadow" />
+                                 </styleClass>
+                                 <children>
+                                    <Label layoutX="23.0" layoutY="38.0" text="Employee ID:">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <TextField fx:id="salary_employeeID" layoutX="120.0" layoutY="35.0" styleClass="textfield" stylesheets="@dashboardDesign.css" />
+                                    <Label layoutX="33.0" layoutY="71.0" text="First Name:">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <Label fx:id="salary_firstName" layoutX="120.0" layoutY="69.0" prefHeight="24.8" prefWidth="146.4" styleClass="label-info" stylesheets="@dashboardDesign.css" />
+                                    <Label layoutX="35.0" layoutY="103.0" text="Last Name:">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <Label fx:id="salary_lastName" layoutX="120.0" layoutY="101.0" prefHeight="24.8" prefWidth="146.4" styleClass="label-info" stylesheets="@dashboardDesign.css" />
+                                    <Label layoutX="47.0" layoutY="139.0" text="Position: ">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <Label fx:id="salary_Position" layoutX="120.0" layoutY="137.0" prefHeight="24.8" prefWidth="146.4" styleClass="label-info" stylesheets="@dashboardDesign.css" text="Label" />
+                                    <Label layoutX="39.0" layoutY="174.0" text="Salary ($):">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <TextField fx:id="salary_salary" layoutX="120.0" layoutY="172.0" styleClass="textfield" stylesheets="@dashboardDesign.css" />
+                                    <Button fx:id="salary_updateBtn" layoutX="165.0" layoutY="242.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="99.0" styleClass="update-btn" stylesheets="@dashboardDesign.css" text="Update" />
+                                    <Button fx:id="salary_clearBtn" layoutX="25.0" layoutY="242.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="99.0" styleClass="clear-btn" stylesheets="@dashboardDesign.css" text="Clear" />
+                                 </children>
+                              </AnchorPane>
+                              <AnchorPane layoutX="320.0" layoutY="14.0" prefHeight="523.0" prefWidth="554.0" stylesheets="@dashboardDesign.css">
+                                 <styleClass>
+                                    <String fx:value="white_bg" />
+                                    <String fx:value="shadow" />
+                                 </styleClass>
+                                 <children>
+                                    <TableView fx:id="salary_tableView" layoutX="10.0" layoutY="10.0" prefHeight="504.0" prefWidth="534.0" styleClass="table_view" stylesheets="@dashboardDesign.css">
+                                      <columns>
+                                        <TableColumn fx:id="salary_col_employeeID" prefWidth="88.79998779296875" text="Employee ID" />
+                                        <TableColumn fx:id="salary_col_firstName" prefWidth="83.20001220703125" text="First Name" />
+                                          <TableColumn fx:id="salary_col_lastName" prefWidth="103.99993896484375" text="Last Name" />
+                                          <TableColumn fx:id="salary_col_position" prefWidth="128.79998779296875" text="Position" />
+                                          <TableColumn fx:id="salary_col_salary" minWidth="0.0" prefWidth="130.40008544921875" text="Salary ($)" />
+                                      </columns>
+                                    </TableView>
+                                 </children>
+                              </AnchorPane>
+                           </children>
+                        </AnchorPane>
+                     </children>
+                  </AnchorPane>
+               </center>
+            </BorderPane>
+         </children>
+      </AnchorPane>
+   </children>
+</StackPane>
